@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula do Ivo — Programação, Aulas & Recomendações</title>
+  <style>
+    :root {
+      --navy: #0D2B52;
+      --navy-dark: #081c36;
+      --yellow: #F59E0B;
+      --yellow-hover: #D97706;
+      --bg: #F8FAFC;
+      --white: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --blue-accent: #1D4ED8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Barra superior institucional */
+    .topbar {
+      background: var(--navy);
+      color: #CBD5E1;
+      font-size: 0.78rem;
+      padding: 7px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .topbar-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .topbar-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .topbar-badge {
+      color: var(--yellow);
+      font-weight: 700;
+    }
+
+    /* Cabeçalho principal */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+    }
+
+    .brand-logo-img {
+      height: 90px;
+      width: auto;
+      display: block;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 380px;
+      min-width: 200px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #F1F5F9;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--navy);
+      background: var(--white);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-header {
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-header:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-telegram {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-youtube {
+      background: #F1F5F9;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    /* Menu de categorias */
+    .cat-nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      gap: 22px;
+      overflow-x: auto;
+      border-top: 1px solid #F1F5F9;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    .cat-nav a:hover {
+      color: var(--navy);
+    }
+
+    /* Container principal */
+    .container {
+      max-width: 1200px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    /* Grade Editorial 3 Colunas */
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Coluna 1: Destaque Principal */
+    .hero-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      min-height: 490px;
+      background: linear-gradient(160deg, #0D2B52 0%, #091e3a 55%, #040d1a 100%);
+      color: var(--white);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 25px rgba(13, 43, 82, 0.12);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .pill-light {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    .pill-yellow {
+      background: var(--yellow);
+      color: var(--navy-dark);
+    }
+
+    .hero-body {
+      margin-top: auto;
+      padding-top: 72px;
+    }
+
+    .hero-body h1 {
+      font-size: 1.85rem;
+      line-height: 1.18;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .hero-body p {
+      font-size: 0.94rem;
+      color: #CBD5E1;
+      margin-bottom: 18px;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 11px 18px;
+      border-radius: 10px;
+      transition: background 0.15s ease;
+    }
+
+    .hero-cta:hover {
+      background: var(--yellow-hover);
+    }
+
+    .hero-footer-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      margin-top: 22px;
+      padding-top: 14px;
+      font-size: 0.76rem;
+      color: #E2E8F0;
+    }
+
+    .hero-footer-strip a:hover {
+      color: var(--yellow);
+    }
+
+    /* Coluna 2: Feed de Recomendações */
+    .feed-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--yellow);
+      display: inline-block;
+    }
+
+    .feed-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .tag-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #FEF3C7;
+      color: #92400E;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .feed-main-item {
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meta {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+
+    .meta span {
+      color: var(--blue-accent);
+    }
+
+    .feed-main-item h3 {
+      font-size: 1.32rem;
+      line-height: 1.24;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .feed-main-item h3 a:hover {
+      color: var(--blue-accent);
+    }
+
+    .feed-sublink {
+      font-size: 0.88rem;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .feed-sublink:hover {
+      text-decoration: underline;
+    }
+
+    .feed-list-item {
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .feed-list-item h4 {
+      font-size: 1.02rem;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .feed-list-item h4 a:hover {
+      color: var(--blue-accent);
+    }
+
+    .feed-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .mini-item h5 {
+      font-size: 0.92rem;
+      line-height: 1.3;
+      margin: 4px 0;
+    }
+
+    .mini-item h5 a:hover {
+      color: var(--blue-accent);
+    }
+
+    /* Coluna 3 e Vídeos: Cards */
+    .side-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .side-card-banner {
+      height: 118px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      color: var(--white);
+      font-weight: 800;
+    }
+
+    .banner-amazon {
+      background: linear-gradient(135deg, #0F172A, #1E3A8A);
+    }
+
+    .banner-kindle {
+      background: linear-gradient(135deg, #1E293B, #0D2B52);
+    }
+
+    .side-card-content {
+      padding: 16px;
+    }
+
+    .side-card-content h3 {
+      font-size: 1.03rem;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .side-card-content p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .btn-buy {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--navy-dark);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    .btn-buy:hover {
+      background: var(--yellow-hover);
+    }
+
+    /* Seção de Vídeos */
+    .videos-section {
+      margin-top: 38px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .video-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    footer {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Responsividade inteligente para telas e Preview estreito */
+    @media (max-width: 1120px) {
+      .editorial-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-card {
+        min-height: 380px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-main {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .brand {
+        justify-content: center;
+      }
+      .header-actions {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-links">
+        <span class="topbar-badge">Portal Aula do Ivo</span>
+        <a href="#aulas">Aulas em Vídeo</a>
+        <a href="#livros">Livros de TI</a>
+        <a href="#setup">Setup</a>
+        <a href="https://t.me/meuradardedescontos" target="_blank" rel="noopener noreferrer">Radar de Descontos</a>
+      </div>
+      <div>Programação &bull; JavaScript &bull; Java &amp; POO</div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho principal -->
+  <header>
+    <div class="header-main">
+      <a href="#" class="brand">
+        <img src="logo-header.jpeg" alt="Aula do Ivo - Programação & POO" class="brand-logo-img" />
+      </a>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Buscar livros, periféricos ou ofertas na Amazon..." />
+      </div>
+
+      <div class="header-actions">
+        <a class="btn-header btn-youtube" href="https://www.youtube.com/@auladoivo8943" target="_blank" rel="noopener noreferrer">▶ Canal no YouTube</a>
+        <a class="btn-header btn-telegram" href="https://t.me/meuradardedescontos" target="_blank" rel="noopener noreferrer">🔥 Ofertas no Telegram</a>
+      </div>
+    </div>
+
+    <nav class="cat-nav">
+      <a href="#aulas">▶ Aulas em Vídeo</a>
+      <a href="#livros">&lt;/&gt; JavaScript &amp; Java</a>
+      <a href="#setup">Setup &amp; Periféricos</a>
+      <a href="#testes">Prime &amp; Kindle Grátis</a>
+      <a href="https://t.me/meuradardedescontos" target="_blank" rel="noopener noreferrer">Radar de Descontos ↗</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Grade Editorial Principal -->
+    <div class="editorial-grid">
+
+      <!-- Coluna 1: Destaque Principal -->
+      <section class="hero-card">
+        <div class="hero-top">
+          <span class="pill pill-light">Guia do Professor</span>
+          <span class="pill pill-yellow">Destaque</span>
+        </div>
+
+        <div class="hero-body">
+          <h1>Aprenda lógica na prática e monte seu setup de programação</h1>
+          <p>Assista às aulas diretas do canal e confira os livros e equipamentos que eu realmente uso para programar e dar aula.</p>
+          <a class="hero-cta" href="#aulas">
+            Assistir aulas abaixo ↓
+          </a>
+
+          <div class="hero-footer-strip">
+            <a href="https://link.amazon/B067RvmMw" target="_blank" rel="noopener noreferrer nofollow sponsored">
+              Headset Corsair HS80 RGB Wireless
+            </a>
+            <a href="https://link.amazon/B05PkjqKH" target="_blank" rel="noopener noreferrer nofollow sponsored">
+              Teclado Mecânico Sem Fio AULA F99
+            </a>
+            <a href="https://link.amazon/B0a9QeVbP" target="_blank" rel="noopener noreferrer nofollow sponsored">
+              SanDisk SSD Portátil de 1 TB
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Coluna 2: Feed de Livros e Equipamentos -->
+      <section id="livros">
+        <div class="feed-header">
+          <span class="dot"></span>
+          <h2>Livros &amp; Setup Recomendados</h2>
+          <span class="tag-count">Com curadoria</span>
+        </div>
+
+        <article class="feed-main-item">
+          <div class="meta">Livros &bull; <span>JavaScript</span></div>
+          <h3>
+            <a href="https://link.amazon/B0iA0OoqC" target="_blank" rel="noopener noreferrer nofollow sponsored">
+              Lógica de Programação e Algoritmos com JavaScript — base prática para iniciantes
+            </a>
+          </h3>
+          <a class="feed-sublink" href="https://link.amazon/B0eViZwNW" target="_blank" rel="noopener noreferrer nofollow sponsored">
+            → Confira também: Fundamentos da Programação (Algoritmos, C, Java)
+          </a>
+        </article>
+
+        <article class="feed-list-item">
+          <div class="meta">Java &amp; POO &bull; <span>Destaque</span></div>
+          <h4>
+            <a href="https://www.amazon.com.br/s?k=Use+a+Cabeca+Java&tag=auladoivo-20" target="_blank" rel="noopener noreferrer nofollow sponsored">
+              Use a Cabeça! Java: o guia mais didático para destravar Orientação a Objetos
+            </a>
+          </h4>
+          <div class="meta" style="margin-top: 4px;">Indicação para alunos de POO</div>
+        </article>
+
+        <div class="feed-mini-grid" id="setup">
+          <article class="mini-item">
+            <div class="meta" style="color: #B45309;">Headset</div>
+            <h5>
+              <a href="https://link.amazon/B067RvmMw" target="_blank" rel="noopener noreferrer nofollow sponsored">
+                Corsair HS80 RGB Wireless
+              </a>
+            </h5>
+            <div class="meta">Uso nas aulas</div>
+          </article>
+
+          <article class="mini-item">
+            <div class="meta" style="color: #B45309;">Teclado</div>
+            <h5>
+              <a href="https://link.amazon/B05PkjqKH" target="_blank" rel="noopener noreferrer nofollow sponsored">
+                Teclado Mecânico Sem Fio AULA F99
+              </a>
+            </h5>
+            <div class="meta">Produtividade</div>
+          </article>
+
+          <article class="mini-item">
+            <div class="meta" style="color: #B45309;">Backup</div>
+            <h5>
+              <a href="https://link.amazon/B0a9QeVbP" target="_blank" rel="noopener noreferrer nofollow sponsored">
+                SanDisk SSD Portátil de 1 TB
+              </a>
+            </h5>
+            <div class="meta">Rápido e leve</div>
+          </article>
+
+          <article class="mini-item">
+            <div class="meta" style="color: #B45309;">Ofertas</div>
+            <h5>
+              <a href="https://t.me/meuradardedescontos" target="_blank" rel="noopener noreferrer">
+                Quedas de preço no Radar de Descontos
+              </a>
+            </h5>
+            <div class="meta">Telegram</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Coluna 3: Testes Grátis -->
+      <aside id="testes">
+        <div class="side-card">
+          <div class="side-card-banner banner-amazon">
+            <span class="pill pill-yellow" style="width: fit-content; margin-bottom: 8px;">30 dias grátis</span>
+            <div style="font-size: 1.35rem;">Amazon Prime</div>
+          </div>
+          <div class="side-card-content">
+            <h3>Frete grátis rápido, Prime Video e ofertas exclusivas</h3>
+            <p>Ideal para comprar livros e periféricos sem pagar frete. Você pode cancelar quando quiser.</p>
+            <a class="btn-buy" href="https://www.amazon.com.br/prime?tag=auladoivo-20" target="_blank" rel="noopener noreferrer nofollow sponsored">
+              Testar 30 dias grátis →
+            </a>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <div class="side-card-banner banner-kindle">
+            <span class="pill pill-light" style="width: fit-content; margin-bottom: 8px;">Leitura Tech</span>
+            <div style="font-size: 1.35rem;">Kindle Unlimited</div>
+          </div>
+          <div class="side-card-content">
+            <h3>Milhares de eBooks liberados por 30 dias sem custo</h3>
+            <p>Excelente opção para estudar no celular, tablet ou computador com livros de tecnologia.</p>
+            <a class="btn-buy" href="https://www.amazon.com.br/kindle-dbs/hz/subscribe/ku?tag=auladoivo-20" target="_blank" rel="noopener noreferrer nofollow sponsored">
+              Experimentar grátis →
+            </a>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- Seção de Vídeos Embutidos -->
+    <section id="aulas" class="videos-section">
+      <div class="feed-header" style="justify-content: space-between; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span class="dot"></span>
+          <h2>Aulas em Destaque no Canal</h2>
+        </div>
+        <a href="https://www.youtube.com/@auladoivo8943" target="_blank" rel="noopener noreferrer" style="font-size: 0.85rem; font-weight: 700; color: var(--blue-accent);">
+          Ver todas no YouTube →
+        </a>
+      </div>
+
+      <div class="videos-grid">
+        <!-- Vídeo 1 -->
+        <div class="side-card" style="margin-bottom: 0;">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/kJ7cBFL7Pec"
+              title="Apague o Código Repetido: Aprenda a Usar Funções no JavaScript"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="side-card-content">
+            <h3>Funções no JavaScript: Analogia do Liquidificador</h3>
+            <p>Entenda <code>function</code>, parâmetros, <code>return</code> e cálculo de média de alunos na prática.</p>
+            <a class="btn-buy" href="https://link.amazon/B0iA0OoqC" target="_blank" rel="noopener noreferrer nofollow sponsored">
+              Ver livro indicado →
+            </a>
+          </div>
+        </div>
+
+        <!-- Vídeo 2 -->
+        <div class="side-card" style="margin-bottom: 0;">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/K2YIFv0l9c0"
+              title="Entenda as Estruturas de Repetição (Laço Enquanto) na Prática com JavaScript"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="side-card-content">
+            <h3>Estruturas de Repetição: Laço Enquanto</h3>
+            <p>Aprenda passo a passo como controlar loops <code>while</code> no JavaScript.</p>
+            <a class="btn-buy" href="https://link.amazon/B0eViZwNW" target="_blank" rel="noopener noreferrer nofollow sponsored">
+              Ver livro de algoritmos →
+            </a>
+          </div>
+        </div>
+
+        <!-- Vídeo 3 -->
+        <div class="side-card" style="margin-bottom: 0;">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/S6RLsmqX-Nk"
+              title="Domine o Laço For no JavaScript de Forma Simples e Prática"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="side-card-content">
+            <h3>Domine o Laço For no JavaScript</h3>
+            <p>Como usar o laço <code>for</code> de forma simples nos seus exercícios de lógica.</p>
+            <a class="btn-buy" href="https://www.amazon.com.br/kindle-dbs/hz/subscribe/ku?tag=auladoivo-20" target="_blank" rel="noopener noreferrer nofollow sponsored">
+              Testar Kindle Unlimited →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Como Associado da Amazon, recebo comissão por compras qualificadas feitas através dos links desta página — sem custo extra para você.</p>
+    <p style="margin-top: 6px;">© 2026 Aula do Ivo</p>
+  </footer>
+
+  <!-- Faz a barra de busca pesquisar direto na Amazon com a sua tag -->
+  <script>
+    document.getElementById('searchInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && this.value.trim() !== '') {
+        const query = encodeURIComponent(this.value.trim());
+        window.open('https://www.amazon.com.br/s?k=' + query + '&tag=auladoivo-20', '_blank', 'noopener,noreferrer');
+      }
+    });
+  </script>
+
+</body>
+</html>
