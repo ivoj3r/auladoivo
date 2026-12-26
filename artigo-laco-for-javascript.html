@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Domine o Laço For no JavaScript de Forma Simples — Aula do Ivo</title>
+  <meta name="description" content="Entenda como usar o laço for no JavaScript quando você já sabe quantas vezes o código deve repetir, com exemplo prático de tabuada." />
+  <style>
+    :root {
+      --navy: #0D2B52;
+      --navy-dark: #081c36;
+      --yellow: #F59E0B;
+      --yellow-hover: #D97706;
+      --bg: #F8FAFC;
+      --white: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --code-bg: #0F172A;
+      --code-text: #E2E8F0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .topbar {
+      background: var(--navy);
+      color: #CBD5E1;
+      font-size: 0.78rem;
+      padding: 7px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .topbar-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .topbar-links a:hover { color: #FFFFFF; }
+    .topbar-badge { color: var(--yellow); font-weight: 700; }
+
+    header { background: var(--white); border-bottom: 1px solid var(--border); }
+
+    .header-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; }
+    .brand-logo-img { height: 76px; width: auto; display: block; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn-header {
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-header:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-back { background: #F1F5F9; color: var(--navy); border: 1px solid var(--border); }
+    .btn-telegram { background: var(--navy); color: var(--white); }
+
+    main { max-width: 840px; margin: 28px auto 48px; padding: 0 16px; }
+
+    article {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 4px 18px rgba(13, 43, 82, 0.05);
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #FEF3C7;
+      color: #92400E;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 { color: var(--navy); font-size: 1.9rem; line-height: 1.25; margin-bottom: 12px; font-weight: 800; }
+    .lead { font-size: 1.06rem; color: var(--muted); margin-bottom: 24px; }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      margin-bottom: 28px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+    h2 {
+      color: var(--navy);
+      font-size: 1.35rem;
+      margin: 28px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #F1F5F9;
+      font-weight: 800;
+    }
+
+    p { margin-bottom: 14px; }
+
+    .analogy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+
+    .analogy-card {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .analogy-card strong { display: block; color: var(--navy); margin-bottom: 4px; font-size: 0.98rem; }
+    .analogy-card span { font-size: 0.92rem; color: var(--text); }
+
+    pre {
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      padding: 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: "Consolas", "Fira Code", monospace;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      margin: 14px 0 20px;
+    }
+
+    code {
+      font-family: "Consolas", "Fira Code", monospace;
+      background-color: #E2E8F0;
+      color: var(--navy-dark);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+
+    pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+    .challenge-box {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-left: 5px solid #1D4ED8;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 24px 0;
+    }
+
+    .challenge-box h3 { color: #1E40AF; margin-bottom: 8px; font-size: 1.08rem; }
+
+    .cta-box {
+      background: linear-gradient(135deg, #0D2B52, #081c36);
+      color: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cta-box h3 { color: #FDE68A; font-size: 1.15rem; }
+    .cta-box p { color: #E2E8F0; font-size: 0.95rem; margin-bottom: 0; }
+
+    .cta-btn {
+      align-self: flex-start;
+      background-color: var(--yellow);
+      color: var(--navy-dark);
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      transition: background 0.15s ease;
+    }
+
+    .cta-btn:hover { background-color: var(--yellow-hover); }
+
+    footer {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      article { padding: 22px 18px; }
+      h1 { font-size: 1.5rem; }
+      .brand-logo-img { height: 58px; }
+      .header-main { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-links">
+        <a href="index.html" class="topbar-badge">Portal Aula do Ivo</a>
+        <a href="index.html#aulas">Aulas em Vídeo</a>
+        <a href="index.html#livros">Livros de TI</a>
+        <a href="index.html#setup">Setup</a>
+        <a href="https://t.me/meuradardedescontos" target="_blank" rel="noopener noreferrer">Radar de Descontos</a>
+      </div>
+      <div>Programação &bull; JavaScript &bull; Java &amp; POO</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-main">
+      <a href="index.html" class="brand">
+        <img src="logo-header.jpeg" alt="Aula do Ivo - Programação & POO" class="brand-logo-img" />
+      </a>
+      <div class="header-actions">
+        <a class="btn-header btn-back" href="index.html">← Voltar ao portal</a>
+        <a class="btn-header btn-telegram" href="https://t.me/meuradardedescontos" target="_blank" rel="noopener noreferrer">🔥 Ofertas no Telegram</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <span class="badge">JavaScript &bull; Estruturas de Repetição</span>
+      <h1>Domine o Laço <code>for</code> no JavaScript de forma simples</h1>
+      <p class="lead">
+        Quando você já sabe exatamente quantas vezes quer repetir um código, o <code>for</code> é o seu melhor amigo: ele reúne inicialização, condição e incremento em uma única linha limpa.
+      </p>
+
+      <div class="video-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/S6RLsmqX-Nk"
+          title="Domine o Laço For no JavaScript de Forma Simples e Prática"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <h2>Anatomia do <code>for</code> em 3 partes</h2>
+      <p>
+        Se você já entendeu o <code>while</code>, vai achar o <code>for</code> moleza. Ele só organiza as mesmas três peças em um único lugar, separadas por ponto e vírgula (<code>;</code>):
+      </p>
+
+      <div class="analogy-grid">
+        <div class="analogy-card">
+          <strong>1. Início</strong>
+          <span><code>let i = 1</code> — cria o contador com o valor inicial antes da primeira volta.</span>
+        </div>
+        <div class="analogy-card">
+          <strong>2. Condição</strong>
+          <span><code>i &lt;= 10</code> — diz até quando o laço continua rodando.</span>
+        </div>
+        <div class="analogy-card">
+          <strong>3. Incremento</strong>
+          <span><code>i++</code> — soma 1 ao contador ao final de cada repetição.</span>
+        </div>
+      </div>
+
+      <h2>O código na prática: gerando uma tabuada completa</h2>
+      <p>
+        Veja como o <code>for</code> deixa o código curto, organizado e fácil de ler:
+      </p>
+
+      <pre><code>const numero = 7;
+
+for (let i = 1; i <= 10; i++) {
+  console.log(`${numero} x ${i} = ${numero * i}`);
+}</code></pre>
+
+      <p>
+        Com apenas 3 linhas de código, você imprime a tabuada inteira do 7 — e basta trocar o valor de <code>numero</code> para gerar qualquer outra tabuada em segundos.
+      </p>
+
+      <div class="challenge-box">
+        <h3>Desafio Rápido para Fixar</h3>
+        <p style="margin-bottom: 0;">
+          Use um laço <code>for</code> para percorrer os números de <strong>0 a 20</strong> e imprimir no console apenas os <strong>números pares</strong>.
+        </p>
+      </div>
+
+      <div class="cta-box">
+        <h3>Quer ler livros de programação pagando nada por 30 dias?</h3>
+        <p>
+          No <strong>Kindle Unlimited</strong> você tem acesso a milhares de eBooks de lógica, JavaScript, Java e tecnologia para estudar direto no celular, tablet ou computador.
+        </p>
+        <a
+          class="cta-btn"
+          href="https://www.amazon.com.br/kindle-dbs/hz/subscribe/ku?tag=auladoivo-20"
+          target="_blank"
+          rel="noopener noreferrer nofollow sponsored">
+          Testar Kindle Unlimited grátis →
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>Como Associado da Amazon, recebo comissão por compras qualificadas feitas através dos links desta página — sem custo extra para você.</p>
+    <p style="margin-top: 6px;">© 2026 Aula do Ivo</p>
+  </footer>
+
+</body>
+</html>

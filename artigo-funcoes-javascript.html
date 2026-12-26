@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Funções no JavaScript: a Analogia do Liquidificador — Aula do Ivo</title>
+  <meta name="description" content="Entenda de uma vez por todas function, parâmetros e return no JavaScript usando a analogia do liquidificador, com exemplo prático de cálculo de média." />
+  <style>
+    :root {
+      --navy: #0D2B52;
+      --navy-dark: #081c36;
+      --yellow: #F59E0B;
+      --yellow-hover: #D97706;
+      --bg: #F8FAFC;
+      --white: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --code-bg: #0F172A;
+      --code-text: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Barra superior institucional */
+    .topbar {
+      background: var(--navy);
+      color: #CBD5E1;
+      font-size: 0.78rem;
+      padding: 7px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .topbar-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .topbar-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .topbar-badge {
+      color: var(--yellow);
+      font-weight: 700;
+    }
+
+    /* Cabeçalho principal */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+    }
+
+    .brand-logo-img {
+      height: 76px;
+      width: auto;
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-header {
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-header:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-back {
+      background: #F1F5F9;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .btn-telegram {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    /* Container do Artigo */
+    main {
+      max-width: 840px;
+      margin: 28px auto 48px;
+      padding: 0 16px;
+    }
+
+    article {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 4px 18px rgba(13, 43, 82, 0.05);
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #FEF3C7;
+      color: #92400E;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      color: var(--navy);
+      font-size: 1.9rem;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    .lead {
+      font-size: 1.06rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    /* Vídeo responsivo 16:9 */
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      margin-bottom: 28px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    h2 {
+      color: var(--navy);
+      font-size: 1.35rem;
+      margin: 28px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #F1F5F9;
+      font-weight: 800;
+    }
+
+    p {
+      margin-bottom: 14px;
+    }
+
+    /* Cards da Analogia */
+    .analogy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+
+    .analogy-card {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .analogy-card strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 4px;
+      font-size: 0.98rem;
+    }
+
+    .analogy-card span {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    /* Bloco de Código */
+    pre {
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      padding: 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: "Consolas", "Fira Code", monospace;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      margin: 14px 0 20px;
+    }
+
+    code {
+      font-family: "Consolas", "Fira Code", monospace;
+      background-color: #E2E8F0;
+      color: var(--navy-dark);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    /* Desafio */
+    .challenge-box {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-left: 5px solid #1D4ED8;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 24px 0;
+    }
+
+    .challenge-box h3 {
+      color: #1E40AF;
+      margin-bottom: 8px;
+      font-size: 1.08rem;
+    }
+
+    /* Card de Indicação do Livro */
+    .cta-box {
+      background: linear-gradient(135deg, #0D2B52, #081c36);
+      color: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cta-box h3 {
+      color: #FDE68A;
+      font-size: 1.15rem;
+    }
+
+    .cta-box p {
+      color: #E2E8F0;
+      font-size: 0.95rem;
+      margin-bottom: 0;
+    }
+
+    .cta-btn {
+      align-self: flex-start;
+      background-color: var(--yellow);
+      color: var(--navy-dark);
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      transition: background 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      background-color: var(--yellow-hover);
+    }
+
+    footer {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      article {
+        padding: 22px 18px;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+      .brand-logo-img {
+        height: 58px;
+      }
+      .header-main {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-links">
+        <a href="index.html" class="topbar-badge">Portal Aula do Ivo</a>
+        <a href="index.html#aulas">Aulas em Vídeo</a>
+        <a href="index.html#livros">Livros de TI</a>
+        <a href="index.html#setup">Setup</a>
+        <a href="https://t.me/meuradardedescontos" target="_blank" rel="noopener noreferrer">Radar de Descontos</a>
+      </div>
+      <div>Programação &bull; JavaScript &bull; Java &amp; POO</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-main">
+      <a href="index.html" class="brand">
+        <img src="logo-header.jpeg" alt="Aula do Ivo - Programação & POO" class="brand-logo-img" />
+      </a>
+      <div class="header-actions">
+        <a class="btn-header btn-back" href="index.html">← Voltar ao portal</a>
+        <a class="btn-header btn-telegram" href="https://t.me/meuradardedescontos" target="_blank" rel="noopener noreferrer">🔥 Ofertas no Telegram</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <span class="badge">JavaScript &bull; Lógica de Programação</span>
+      <h1>Funções no JavaScript: a Analogia do Liquidificador</h1>
+      <p class="lead">
+        Cansado de copiar e colar o mesmo trecho de código toda hora? Entenda como <code>function</code>, parâmetros e <code>return</code> funcionam na prática comparando tudo com algo que você já usa na cozinha.
+      </p>
+
+      <div class="video-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/kJ7cBFL7Pec"
+          title="Apague o Código Repetido: Aprenda a Usar Funções no JavaScript"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <h2>Por que o liquidificador explica funções tão bem?</h2>
+      <p>
+        Pensa comigo: quando você quer fazer um suco de laranja, você não precisa desmontar e remontar o motor do aparelho toda vez. Você simplesmente usa a mesma máquina, colocando os ingredientes lá dentro, ligando o botão e recebendo o suco pronto. Na programação, uma <strong>função</strong> funciona exatamente assim.
+      </p>
+
+      <div class="analogy-grid">
+        <div class="analogy-card">
+          <strong>1. A máquina (<code>function</code>)</strong>
+          <span>É o bloco de código reaproveitável que guarda a regra para fazer o trabalho.</span>
+        </div>
+        <div class="analogy-card">
+          <strong>2. Os ingredientes (Parâmetros)</strong>
+          <span>São os dados que você joga lá dentro — por exemplo, as duas notas de um aluno.</span>
+        </div>
+        <div class="analogy-card">
+          <strong>3. O copo batendo (Corpo)</strong>
+          <span>É o processamento interno: o cálculo que acontece entre as chaves <code>{ ... }</code>.</span>
+        </div>
+        <div class="analogy-card">
+          <strong>4. O suco pronto (<code>return</code>)</strong>
+          <span>É o resultado final devolvido pela função para você usar onde quiser.</span>
+        </div>
+      </div>
+
+      <h2>O código na prática: calculando médias sem repetir código</h2>
+      <p>
+        Veja como essa analogia fica limpa no JavaScript quando criamos uma função para calcular a média de qualquer aluno:
+      </p>
+
+      <pre><code>// 1. Declaramos a função (a "máquina") com 2 parâmetros (os "ingredientes")
+function calcularMedia(nota1, nota2) {
+  // 2. Processamento interno (o liquidificador batendo)
+  const media = (nota1 + nota2) / 2;
+
+  // 3. Devolvemos o resultado pronto (o "suco")
+  return media;
+}
+
+// Agora é só reutilizar quantas vezes quiser!
+const mediaAna = calcularMedia(8.5, 9.0);
+const mediaJoao = calcularMedia(6.0, 7.5);
+
+console.log("Média da Ana:", mediaAna);   // 8.75
+console.log("Média do João:", mediaJoao); // 6.75</code></pre>
+
+      <p>
+        Repare na vantagem: se amanhã a regra de cálculo mudar (por exemplo, passando a ter peso nas notas), você altera em <strong>um único lugar</strong> — dentro da função <code>calcularMedia</code> — e todo o resto do programa passa a funcionar com a regra nova.
+      </p>
+
+      <div class="challenge-box">
+        <h3>Desafio Rápido para Fixar</h3>
+        <p style="margin-bottom: 0;">
+          Crie uma função chamada <code>verificarAprovacao(nota1, nota2)</code> que calcule a média das duas notas e use <code>return</code> para devolver <code>"Aprovado"</code> se a média for maior ou igual a <strong>7</strong>, ou <code>"Em recuperação"</code> caso contrário. Teste com pelo menos 3 alunos diferentes!
+        </p>
+      </div>
+
+      <div class="cta-box">
+        <h3>Quer destravar Lógica e JavaScript de vez?</h3>
+        <p>
+          O livro que eu mais indico para quem está começando é <strong>Lógica de Programação e Algoritmos com JavaScript</strong> — direto ao ponto, cheio de exercícios práticos e perfeito para acompanhar as aulas do canal.
+        </p>
+        <a
+          class="cta-btn"
+          href="https://link.amazon/B0iA0OoqC"
+          target="_blank"
+          rel="noopener noreferrer nofollow sponsored">
+          Ver livro indicado na Amazon →
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>Como Associado da Amazon, recebo comissão por compras qualificadas feitas através dos links desta página — sem custo extra para você.</p>
+    <p style="margin-top: 6px;">© 2026 Aula do Ivo</p>
+  </footer>
+
+</body>
+</html>
